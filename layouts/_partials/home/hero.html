@@ -1,0 +1,9 @@
+{{- /* Hero: photo · name · one-line intro · contact icons. */ -}}
+<section class="hero">
+  {{ partial "home/avatar.html" . }}
+  <div class="hero-text">
+    <h1 class="hero-name">{{ site.Params.author }}</h1>
+    {{ with site.Params.info }}<p class="hero-tagline">{{ . | markdownify }}</p>{{ end }}
+    {{ partial "home/social.html" . }}
+  </div>
+</section>

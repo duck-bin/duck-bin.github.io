@@ -1,0 +1,41 @@
+{{- /*
+  Copy of themes/hugo-coder/layouts/posts/list.html ("Writing" page).
+  Added: recent Substack posts above the list of posts written on this site;
+  the on-site list only appears once content/posts/ has posts.
+*/ -}}
+{{ define "title" }}
+  {{ title (i18n (lower .Title)) | default .Title }} · {{ .Site.Title }}
+{{ end }}
+{{ define "content" }}
+  <section class="container list writing">
+    <header>
+      <h1 class="title">
+        <a class="title-link" href="{{ .Permalink | safeURL }}">
+          {{ title (i18n (lower .Title)) | default .Title }}
+        </a>
+      </h1>
+    </header>
+    {{ .Content }}
+
+    {{- $posts := partialCached "writing/substack-posts.html" . "substack" }}
+    {{- with $posts }}
+    <h2 class="list-subtitle">Substack</h2>
+    {{ partial "writing/list.html" (first 20 .) }}
+    {{- else }}
+    {{ partial "todo.html" "Substack URL → params.substack in hugo.toml" }}
+    {{- end }}
+    {{- with site.Params.substack }}
+    <p class="section-more"><a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "read_on_substack" }} →</a></p>
+    {{- end }}
+
+    {{- with .Paginator.Pages }}
+    <h2 class="list-subtitle">{{ i18n "on_this_site" }}</h2>
+    <ul>
+      {{- range . -}}
+        {{- .Render "li" -}}
+      {{- end -}}
+    </ul>
+    {{ partial "pagination.html" $ }}
+    {{- end }}
+  </section>
+{{ end }}

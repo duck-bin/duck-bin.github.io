@@ -1,0 +1,15 @@
+{{- /* {{< research-list >}} — compact list of data/research.yaml for the CV page. */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- with hugo.Data.research -}}
+<ul class="research-list">
+  {{- range . }}
+  {{- $title := index .title $lang | default .title.en }}
+  {{- $href := "" }}
+  {{- with .project }}{{ with site.GetPage (printf "/projects/%s" .) }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+  <li>
+    <strong>{{ if $href }}<a href="{{ $href }}">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}</strong>
+    {{- with .summary }} — {{ index . $lang | default .en | markdownify }}{{ end }}
+  </li>
+  {{- end }}
+</ul>
+{{- end -}}

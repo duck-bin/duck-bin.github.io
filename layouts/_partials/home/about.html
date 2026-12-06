@@ -1,0 +1,11 @@
+{{- /*
+  About column (left of News). Reads `affiliations` from the front matter of
+  content/about.<lang>.md, so "About 수정" stays in one place.
+*/ -}}
+{{- with site.GetPage "/about" -}}
+<section class="home-section home-about" id="about">
+  <h2 class="section-title">{{ i18n "about" }}</h2>
+  {{ partial "affiliations.html" .Params.affiliations }}
+  <p class="section-more"><a href="{{ .RelPermalink }}">{{ i18n "more_about" }} →</a></p>
+</section>
+{{- end -}}

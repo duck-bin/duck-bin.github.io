@@ -1,0 +1,16 @@
+{{- /*
+  Overrides themes/hugo-coder/layouts/_partials/home/avatar.html.
+  Shows params.avatarURL only if the file exists under static/, so the live
+  site never shows a broken image while the photo is missing.
+*/ -}}
+{{- with site.Params.avatarURL -}}
+  {{- if fileExists (path.Join "static" .) -}}
+    <div class="avatar">
+      <img src="{{ . | relURL }}" alt="{{ site.Params.author }}" width="160" height="160">
+    </div>
+  {{- else if hugo.IsDevelopment -}}
+    <div class="avatar avatar-placeholder" aria-hidden="true">
+      {{ partial "todo.html" (printf "photo → static/%s" .) }}
+    </div>
+  {{- end -}}
+{{- end -}}

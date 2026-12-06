@@ -1,0 +1,702 @@
+/* ==========================================================================
+   custom.css — all site styling lives here (CLAUDE.md §2 rule 2).
+   Loaded after the hugo-coder theme CSS (params.customCSS in hugo.toml).
+
+   Contents
+     1. Tokens: accent colour, fonts, light/dark palette
+     2. Base: fonts, sizes, Korean line breaking, width
+     3. Links: accent colour + sliding underline
+     4. Navigation: hover/active colour, EN | KR switch
+     5. Home: hero, sections, About | News, research cards, writing
+     6. Pages: projects, CV, lists
+     7. Dev-only TODO badges
+     8. Mobile, motion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
+
+/* Accent colour [확인] — exactly one accent (CLAUDE.md §6).
+   Current: deep red. For navy use #1f3a5f / #8fb3e6.
+   (Contrast vs. the background: 7.7:1 light, 6.7:1 dark — navy 11.0 / 7.5.) */
+:root {
+  --accent-light: #9b1c2e;
+  --accent-dark: #ef8a96; /* lighter tint of the same hue for dark mode */
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo",
+    "Noto Sans KR", "Malgun Gothic", sans-serif;
+  /* Serif accent for the name only; system fonts, nothing extra to download. */
+  --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+
+  --ease: 0.25s ease;
+}
+
+body {
+  --accent: var(--accent-light);
+  --fg: #212121;
+  --muted: #666666;
+  --border: #e3e3e3;
+  --hover: rgba(0, 0, 0, 0.035);
+  --chip: #eeeeee;
+}
+
+body.colorscheme-dark {
+  --accent: var(--accent-dark);
+  --fg: #dadada;
+  --muted: #a6a6a6;
+  --border: #3b3b3b;
+  --hover: rgba(255, 255, 255, 0.05);
+  --chip: #2e2e2e;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.colorscheme-auto {
+    --accent: var(--accent-dark);
+    --fg: #dadada;
+    --muted: #a6a6a6;
+    --border: #3b3b3b;
+    --hover: rgba(255, 255, 255, 0.05);
+    --chip: #2e2e2e;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.7rem;
+  line-height: 1.75;
+}
+
+h1, h2, h3, h4, h5, h6,
+.navigation a,
+.navigation span,
+.list ul li .title {
+  font-family: var(--font-sans);
+}
+
+/* Korean: break lines between words, not inside them. */
+html[lang="ko"] body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* ~960px layout (theme default is 900px). */
+.container {
+  max-width: 96rem;
+}
+
+/* Left-aligned prose instead of the theme's justified paragraphs. */
+.content article p {
+  text-align: left;
+  hyphens: manual;
+}
+
+/* Avoid one-word last lines ("의대생", "씁니다.") where the browser supports it. */
+.content article p,
+.intro p,
+.section-lead p {
+  text-wrap: pretty;
+}
+
+/* Text pages (About, CV, project pages): keep lines at a readable length. */
+.content .page article {
+  max-width: 76rem;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Links — single accent colour + underline that slides in on hover
+   -------------------------------------------------------------------------- */
+
+a,
+body.colorscheme-dark a,
+body.colorscheme-auto a,
+.footer a,
+body.colorscheme-dark .footer a,
+body.colorscheme-auto .footer a {
+  color: var(--accent);
+}
+
+.content a:not(.card-link, .title-link, .heading-link, .button),
+.footer a {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition: background-size var(--ease), color var(--ease);
+}
+
+.content a:not(.card-link, .title-link, .heading-link, .button):hover,
+.content a:not(.card-link, .title-link, .heading-link, .button):focus-visible,
+.footer a:hover,
+.footer a:focus-visible {
+  text-decoration: none;
+  background-size: 100% 1px;
+}
+
+.content .heading-link,
+body.colorscheme-dark .content .heading-link,
+body.colorscheme-auto .content .heading-link {
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   4. Navigation
+   -------------------------------------------------------------------------- */
+
+.navigation a:hover,
+.navigation a:focus,
+body.colorscheme-dark .navigation a:hover,
+body.colorscheme-dark .navigation a:focus,
+body.colorscheme-auto .navigation a:hover,
+body.colorscheme-auto .navigation a:focus,
+.navigation .navigation-list .navigation-item.active > a,
+.navigation .navigation-list .navigation-item.ancestor > a,
+body.colorscheme-dark .navigation .navigation-list .navigation-item.active > a,
+body.colorscheme-dark .navigation .navigation-list .navigation-item.ancestor > a,
+body.colorscheme-auto .navigation .navigation-list .navigation-item.active > a,
+body.colorscheme-auto .navigation .navigation-list .navigation-item.ancestor > a {
+  color: var(--accent);
+}
+
+.navigation .navigation-list .navigation-link {
+  transition: color var(--ease);
+}
+
+/* EN | KR */
+.navigation .navigation-list .lang-switch {
+  margin-left: 1rem;
+}
+
+.navigation .navigation-list .lang-switch a,
+.navigation .navigation-list .lang-switch span {
+  margin-left: 0.3rem;
+  margin-right: 0.3rem;
+}
+
+.navigation .navigation-list .lang-switch .lang-current,
+body.colorscheme-dark .navigation .navigation-list .lang-switch .lang-current,
+body.colorscheme-auto .navigation .navigation-list .lang-switch .lang-current {
+  color: var(--accent);
+}
+
+.navigation .navigation-list .lang-switch .lang-sep,
+body.colorscheme-dark .navigation .navigation-list .lang-switch .lang-sep,
+body.colorscheme-auto .navigation .navigation-list .lang-switch .lang-sep {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Theme's dark-mode toggle (bottom right) */
+.float-container a:hover,
+.float-container a:focus,
+body.colorscheme-dark .float-container a:hover,
+body.colorscheme-dark .float-container a:focus,
+body.colorscheme-auto .float-container a:hover,
+body.colorscheme-auto .float-container a:focus {
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   5. Home
+   -------------------------------------------------------------------------- */
+
+/* Hero: photo · name · one-liner · icons */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  padding: 4.8rem 0 4rem;
+}
+
+.hero .avatar {
+  flex: none;
+}
+
+.hero .avatar img {
+  display: block;
+  width: 16rem;
+  height: 16rem;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.content .hero-name {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 4.4rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.hero-tagline {
+  max-width: 58rem;
+  margin: 0 0 2rem;
+  font-size: 1.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.home .social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home .social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  font-size: 1.8rem;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background-image: none; /* no sliding underline on icon buttons */
+  transition: border-color var(--ease), color var(--ease);
+}
+
+.home .social a:hover,
+.home .social a:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.home .social .icon {
+  width: 1.7rem;
+  height: 1.7rem;
+  fill: currentColor;
+}
+
+/* Sections */
+.home-section {
+  margin: 0 0 5.6rem;
+}
+
+.content .section-title {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 0 0 2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.content .section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.section-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2.4rem;
+  margin: 1.6rem 0 0;
+  font-size: 1.5rem;
+}
+
+.section-lead p {
+  margin: 0 0 1.6rem;
+}
+
+.intro p {
+  max-width: 74rem;
+  margin: 0 0 1.6rem;
+  font-size: 1.8rem;
+  line-height: 1.8;
+}
+
+/* About | News — two columns, one on mobile */
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 4.8rem;
+}
+
+.affiliations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.affiliations li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0 0 1.6rem;
+}
+
+.aff-role {
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.aff-org {
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.aff-note {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* News rows: soft background on hover */
+.news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 8.6rem minmax(0, 1fr);
+  gap: 1.6rem;
+  margin: 0 -1.2rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 0.6rem;
+  transition: background-color var(--ease);
+}
+
+.news-item:hover {
+  background-color: var(--hover);
+}
+
+.news-item time {
+  padding-top: 0.1rem;
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.news-text {
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+
+.news-text p {
+  display: inline;
+  margin: 0;
+}
+
+.news-more summary {
+  margin-top: 0.8rem;
+  font-size: 1.45rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* Research cards: border turns accent on hover; whole card is clickable */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
+  gap: 1.6rem;
+}
+
+.research-card,
+.project-card {
+  position: relative;
+  padding: 2rem 2.2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  transition: border-color var(--ease);
+}
+
+.research-card.has-link:hover,
+.project-card:hover {
+  border-color: var(--accent);
+}
+
+.content .research-title,
+.content .project-title {
+  margin: 0 0 0.8rem;
+  font-size: 1.8rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--fg);
+}
+
+.content .research-title .card-link,
+.content .project-title .card-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--ease);
+}
+
+.research-card .card-link::after,
+.project-card .card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.research-card.has-link:hover .card-link,
+.project-card:hover .card-link {
+  color: var(--accent);
+}
+
+.research-summary,
+.project-summary {
+  margin: 0 0 1.4rem;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.tags,
+.list ul.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li,
+.list ul.tags li {
+  display: block;
+  margin: 0;
+  padding: 0.1rem 0.9rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--muted);
+  background: var(--chip);
+  border-radius: 99rem;
+}
+
+/* Writing: latest Substack posts */
+.writing-list,
+.list ul.writing-list {
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.writing-list li,
+.list ul.writing-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0.9rem 0;
+  font-size: 1.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.writing-list time {
+  flex: 0 0 11rem;
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   6. Pages
+   -------------------------------------------------------------------------- */
+
+.content .list-subtitle {
+  margin: 4rem 0 1.2rem;
+  font-size: 2rem;
+}
+
+.project-list {
+  display: grid;
+  gap: 1.6rem;
+  margin: 2.4rem 0;
+}
+
+.content .project-title {
+  font-size: 2rem;
+}
+
+.project .lead {
+  margin: 1.6rem 0;
+  font-size: 1.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* CV download button */
+.content .button {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 0.6rem;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.content .button:hover,
+.content .button:focus-visible {
+  color: #fff;
+  background-color: var(--accent);
+  text-decoration: none;
+}
+
+body.colorscheme-dark .content .button:hover,
+body.colorscheme-dark .content .button:focus-visible {
+  color: #212121;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.colorscheme-auto .content .button:hover,
+  body.colorscheme-auto .content .button:focus-visible {
+    color: #212121;
+  }
+}
+
+.content article li {
+  margin: 0.4rem 0;
+}
+
+.research-list li {
+  margin: 0.6rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. TODO badges — rendered only by `hugo server`, never on the live site
+   -------------------------------------------------------------------------- */
+
+.todo-badge {
+  display: inline-block;
+  margin: 0.4rem 0;
+  padding: 0.1rem 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #7a4d00;
+  vertical-align: middle;
+  background: #fff3c4;
+  border: 1px dashed #d4a000;
+  border-radius: 0.4rem;
+}
+
+body.colorscheme-dark .todo-badge {
+  color: #ffd666;
+  background: #2b2a20;
+  border-color: #a67c00;
+}
+
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16rem;
+  height: 16rem;
+  padding: 1.2rem;
+  text-align: center;
+  border: 2px dashed var(--border);
+  border-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   8. Mobile, motion
+   -------------------------------------------------------------------------- */
+
+@media only screen and (max-width: 768px) {
+  body {
+    font-size: 1.6rem;
+    line-height: 1.7;
+  }
+
+  .hero {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2.4rem 0 3.2rem;
+    text-align: center;
+  }
+
+  .hero .avatar img,
+  .avatar-placeholder {
+    width: 12.8rem;
+    height: 12.8rem;
+  }
+
+  .content .hero-name {
+    font-size: 3.4rem;
+  }
+
+  .hero-tagline {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.7rem;
+  }
+
+  .home .social {
+    justify-content: center;
+  }
+
+  .intro p {
+    font-size: 1.7rem;
+  }
+
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .home-section {
+    margin-bottom: 4.4rem;
+  }
+
+  .writing-list li,
+  .list ul.writing-list li {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .writing-list time {
+    flex: none;
+  }
+
+  .navigation .navigation-list .lang-switch {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

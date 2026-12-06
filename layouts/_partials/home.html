@@ -1,0 +1,20 @@
+{{- /*
+  Home page. Overrides themes/hugo-coder/layouts/_partials/home.html.
+
+  Sections, top to bottom (CLAUDE.md §4):
+    hero → intro → about | news → research → writing
+  Each lives in layouts/_partials/home/<name>.html.
+  To add a section: create a new partial there and include it below.
+*/ -}}
+<div class="container home">
+  {{ partial "home/hero.html" . }}
+  {{ partial "home/intro.html" . }}
+
+  <div class="home-grid">
+    {{ partial "home/about.html" . }}
+    {{ partial "home/news.html" . }}
+  </div>
+
+  {{ partial "home/research.html" . }}
+  {{ partial "home/writing.html" . }}
+</div>

@@ -1,0 +1,10 @@
+{{- /*
+  {{< cv-download >}} — "Download CV (PDF)" button, shown only when the file
+  at static/<params.cvPDF> exists (TODO badge under `hugo server` otherwise).
+*/ -}}
+{{- $path := site.Params.cvPDF | default "cv/Hyunbin_CV.pdf" -}}
+{{- if fileExists (path.Join "static" $path) -}}
+<p class="cv-download"><a class="button" href="{{ $path | relURL }}" target="_blank" rel="noopener">{{ i18n "download_cv" }}</a></p>
+{{- else -}}
+{{ partial "todo.html" (printf "CV PDF → static/%s" $path) }}
+{{- end -}}

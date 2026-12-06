@@ -1,0 +1,27 @@
+{{- /*
+  Normalise a News date. Accepts YYYY, YYYY-MM, YYYY-MM-DD (string or YAML
+  date). Returns dict:
+    key   – sortable string ("2026-12-06")
+    iso   – value for <time datetime> ("2026-12")
+    label – localised text (EN "Dec 2026" / KR "2026.12")
+*/ -}}
+{{- $raw := . -}}
+{{- $s := "" -}}
+{{- if eq (printf "%T" $raw) "time.Time" -}}
+  {{- $s = $raw.Format "2006-01-02" -}}
+{{- else -}}
+  {{- $s = printf "%v" $raw -}}
+{{- end -}}
+{{- $ko := eq site.Language.Lang "ko" -}}
+{{- $label := $s -}}
+{{- $parts := split $s "-" -}}
+{{- if eq (len $parts) 2 -}}
+  {{- with try (time.AsTime (printf "%s-01" $s)) -}}
+    {{- with .Value -}}{{- $label = cond $ko (.Format "2006.01") (time.Format "Jan 2006" .) -}}{{- end -}}
+  {{- end -}}
+{{- else if eq (len $parts) 3 -}}
+  {{- with try (time.AsTime $s) -}}
+    {{- with .Value -}}{{- $label = cond $ko (.Format "2006.01.02") (time.Format "Jan 2, 2006" .) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict "key" $s "iso" $s "label" $label -}}

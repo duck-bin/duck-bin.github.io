@@ -1,0 +1,32 @@
+{{- /*
+  Overrides themes/hugo-coder/layouts/_partials/home/social.html.
+  Changes: entries with an empty url are skipped (TODO badge under
+  `hugo server`), inline SVG icons via `svg = "<name>"`, and the Substack
+  entry falls back to params.substack.
+*/ -}}
+{{- $links := slice -}}
+{{- $missing := slice -}}
+{{- range sort (site.Params.social | default slice) "weight" -}}
+  {{- $url := .url -}}
+  {{- if and (not $url) (eq .svg "substack") -}}{{ $url = site.Params.substack }}{{- end -}}
+  {{- if $url -}}
+    {{- $links = $links | append (dict "name" .name "url" $url "icon" .icon "svg" .svg) -}}
+  {{- else -}}
+    {{- $missing = $missing | append .name -}}
+  {{- end -}}
+{{- end -}}
+{{- with $links -}}
+<ul class="social">
+  {{- range . }}
+  {{- $external := hasPrefix .url "http" }}
+  <li>
+    <a href="{{ .url }}" aria-label="{{ .name }}" title="{{ .name }}"{{ if $external }} target="_blank" rel="noopener me"{{ end }}>
+      {{- if .svg }}{{ partial (printf "icons/%s.html" .svg) . }}{{ else }}<i class="{{ .icon }}" aria-hidden="true"></i>{{ end -}}
+    </a>
+  </li>
+  {{- end }}
+</ul>
+{{- end -}}
+{{- with $missing -}}
+  {{ partial "todo.html" (printf "links: %s" (delimit . ", ")) }}
+{{- end -}}

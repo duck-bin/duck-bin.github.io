@@ -1,0 +1,33 @@
+{{- /*
+  One project page (content/projects/*.md). Based on the theme's page layout,
+  plus the description as a lead, keyword tags and a link back to the list.
+*/ -}}
+{{ define "title" }}
+  {{ .Title }} · {{ .Site.Title }}
+{{ end }}
+{{ define "content" }}
+  <section class="container page project">
+    <article>
+      <header>
+        <h1 class="title">
+          <a class="title-link" href="{{ .Permalink | safeURL }}">{{ .Title }}</a>
+        </h1>
+        {{ with .Description }}<p class="lead">{{ . | markdownify }}</p>{{ end }}
+        {{- with .Keywords }}
+        <ul class="tags">
+          {{- range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        {{- end }}
+      </header>
+
+      {{ .Content }}
+
+      {{ with .Parent }}
+      <footer>
+        <p class="section-more"><a href="{{ .RelPermalink }}">← {{ .Title }}</a></p>
+      </footer>
+      {{ end }}
+    </article>
+  </section>
+  {{ partial "posts/math.html" . }}
+{{ end }}
