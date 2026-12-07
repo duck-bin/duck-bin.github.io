@@ -11,7 +11,7 @@
 # value matters only for local builds. When the account is renamed, change it to
 # https://hyunbinkim.github.io/ (and later to a custom domain, if any).
 baseURL = "https://duck-bin.github.io/"
-title = "Hyunbin Kim" # [확인] display name
+title = "Hyunbin Kim"
 theme = "hugo-coder"
 
 defaultContentLanguage = "en"
@@ -38,7 +38,7 @@ maxAge = "1h"
 # Shared params (both languages). Per-language text is under [languages.*].
 # -----------------------------------------------------------------------------
 [params]
-author = "Hyunbin Kim" # [확인] display name
+author = "Hyunbin Kim"
 keywords = "Hyunbin Kim, medical student, computational neuroscience, brain-computer interface, BCI, neural population dynamics, MEG"
 
 # Photo: put a square-ish photo at static/images/avatar.jpg.
@@ -51,7 +51,7 @@ cvPDF = "cv/Hyunbin_CV.pdf"
 
 # Substack publication URL, e.g. "https://<name>.substack.com".
 # The 3 latest posts are pulled from its RSS feed at build time.
-substack = "" # TODO
+substack = "https://hyunbin.substack.com"
 
 # News items shown before the rest fold into "More news".
 newsVisible = 5
@@ -106,7 +106,7 @@ url = "" # TODO e.g. "mailto:name@example.com"
 label = "EN"
 locale = "en-US"
 weight = 1
-title = "Hyunbin Kim" # [확인]
+title = "Hyunbin Kim"
 
 [languages.en.params]
 info = "Medical student working at the intersection of clinical medicine, computational neuroscience, and brain–computer interfaces."
@@ -141,7 +141,7 @@ weight = 50
 label = "KR"
 locale = "ko-KR"
 weight = 2
-title = "Hyunbin Kim" # [확인] 한글 이름으로 표기할지
+title = "Hyunbin Kim"
 
 [languages.ko.params]
 info = "임상의학 · 계산신경과학 · BCI의 교차점을 탐구하는 의대생"
