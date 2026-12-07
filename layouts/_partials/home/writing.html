@@ -1,0 +1,27 @@
+{{- /*
+  Writing: the intro text of content/posts/_index.<lang>.md and the 3 latest
+  Substack posts (RSS, fetched at build time — see writing/substack-posts.html).
+*/ -}}
+{{- $section := site.GetPage "/posts" -}}
+{{- $posts := partialCached "writing/substack-posts.html" . "substack" -}}
+<section class="home-section home-writing" id="writing">
+  <h2 class="section-title">{{ i18n "writing" }}</h2>
+  {{- with $section }}{{ with .Content }}
+  <div class="section-lead">{{ . }}</div>
+  {{- end }}{{ end }}
+
+  {{- with $posts }}
+  {{ partial "writing/list.html" (first 3 .) }}
+  {{- else }}
+  {{ partial "todo.html" "Substack URL → params.substack in hugo.toml" }}
+  {{- end }}
+
+  <p class="section-more">
+    {{- with site.Params.substack }}
+    <a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "read_on_substack" }} →</a>
+    {{- end }}
+    {{- with $section }}
+    <a href="{{ .RelPermalink }}">{{ i18n "all_writing" }} →</a>
+    {{- end }}
+  </p>
+</section>

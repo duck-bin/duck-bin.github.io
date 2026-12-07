@@ -1,0 +1,34 @@
+# Site-specific UI strings (merged with the theme's i18n/en.toml).
+
+[about]
+other = "About"
+
+[news]
+other = "News"
+
+[more_news]
+other = "More news"
+
+[research]
+other = "Research"
+
+[projects]
+other = "Projects"
+
+[writing]
+other = "Writing"
+
+[more_about]
+other = "More about me"
+
+[read_on_substack]
+other = "Read on Substack"
+
+[all_writing]
+other = "All writing"
+
+[on_this_site]
+other = "On this site"
+
+[download_cv]
+other = "Download CV (PDF)"

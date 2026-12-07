@@ -1,0 +1,34 @@
+# 사이트 전용 UI 문구 (테마의 i18n/ko.toml과 합쳐짐).
+
+[about]
+other = "소개"
+
+[news]
+other = "소식"
+
+[more_news]
+other = "지난 소식"
+
+[research]
+other = "연구"
+
+[projects]
+other = "프로젝트"
+
+[writing]
+other = "글"
+
+[more_about]
+other = "소개 더 보기"
+
+[read_on_substack]
+other = "Substack에서 읽기"
+
+[all_writing]
+other = "글 전체 보기"
+
+[on_this_site]
+other = "이 사이트의 글"
+
+[download_cv]
+other = "CV 다운로드 (PDF)"

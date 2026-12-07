@@ -1,0 +1,31 @@
+{{- /*
+  Research cards. Items come from data/research.yaml (see the comment there).
+  A card links to content/projects/<project>.<lang>.md when `project` is set.
+*/ -}}
+{{- $lang := site.Language.Lang -}}
+<section class="home-section home-research" id="research">
+  <h2 class="section-title">{{ i18n "research" }}</h2>
+  {{- with hugo.Data.research }}
+  <div class="research-grid">
+    {{- range . }}
+    {{- $title := index .title $lang | default .title.en }}
+    {{- $summary := "" }}{{ with .summary }}{{ $summary = index . $lang | default .en }}{{ end }}
+    {{- $href := "" }}
+    {{- with .project }}{{ with site.GetPage (printf "/projects/%s" .) }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+    <article class="research-card{{ if $href }} has-link{{ end }}">
+      <h3 class="research-title">
+        {{- if $href }}<a class="card-link" href="{{ $href }}">{{ $title }}</a>{{ else }}{{ $title }}{{ end -}}
+      </h3>
+      {{ with $summary }}<p class="research-summary">{{ . | markdownify }}</p>{{ end }}
+      {{- with .keywords }}
+      <ul class="tags">
+        {{- range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      {{- end }}
+    </article>
+    {{- end }}
+  </div>
+  {{- else }}
+  {{ partial "todo.html" "research items → data/research.yaml" }}
+  {{- end }}
+</section>

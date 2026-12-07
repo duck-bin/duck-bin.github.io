@@ -1,0 +1,16 @@
+{{- /*
+  Affiliation list. Context: the `affiliations` front-matter list
+  (items: role, org, note). Used by the home About column and the
+  {{< affiliations >}} shortcode on the About page.
+*/ -}}
+{{- with . -}}
+<ul class="affiliations">
+  {{- range . }}
+  <li>
+    {{ with .role }}<span class="aff-role">{{ . }}</span>{{ end }}
+    {{ with .org }}<span class="aff-org">{{ . | markdownify }}</span>{{ end }}
+    {{ with .note }}<span class="aff-note">{{ . | markdownify }}</span>{{ end }}
+  </li>
+  {{- end }}
+</ul>
+{{- end -}}

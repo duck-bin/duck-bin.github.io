@@ -1,0 +1,38 @@
+{{- /*
+  Recent posts from the Substack RSS feed (<params.substack>/feed), fetched at
+  build time. Returns a slice of dict: title, link, date (time.Time or "").
+  Never fails the build: if the feed can't be fetched or parsed it logs a
+  warning and returns an empty slice (the section then shows only the
+  "Read on Substack" link).
+
+  Usage: {{ $posts := partialCached "writing/substack-posts.html" . "substack" }}
+*/ -}}
+{{- $posts := slice -}}
+{{- with site.Params.substack -}}
+  {{- $feed := printf "%s/feed" (strings.TrimSuffix "/" .) -}}
+  {{- with try (resources.GetRemote $feed) -}}
+    {{- with .Err -}}
+      {{- warnf "[writing] could not fetch %s: %s" $feed . -}}
+    {{- else with .Value -}}
+      {{- with try (transform.Unmarshal .) -}}
+        {{- with .Err -}}
+          {{- warnf "[writing] could not parse %s: %s" $feed . -}}
+        {{- else with .Value -}}
+          {{- $items := slice -}}
+          {{- with .channel }}{{ with .item }}{{ $items = cond (reflect.IsSlice .) . (slice .) }}{{ end }}{{ end -}}
+          {{- range $items -}}
+            {{- $item := . -}}
+            {{- $date := "" -}}
+            {{- with $item.pubDate }}{{ with try (time.AsTime .) }}{{ with .Value }}{{ $date = . }}{{ end }}{{ end }}{{ end -}}
+            {{- if and $item.title (hasPrefix (printf "%v" $item.link) "http") -}}
+              {{- $posts = $posts | append (dict "title" ($item.title | plainify) "link" $item.link "date" $date) -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- warnf "[writing] %s returned nothing (404?)" $feed -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $posts -}}

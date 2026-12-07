@@ -1,0 +1,37 @@
+# Research cards on the home page (and the list on the CV page), in this order.
+#
+# - title:    { en: "…", ko: "…" }
+#   summary:  { en: "…", ko: "…" }    # one line, Markdown allowed
+#   keywords: ["…", "…"]               # shown as small tags
+#   project:  "slug"                   # optional: links the card to
+#                                      #   content/projects/<slug>.<lang>.md
+
+- title:
+    en: "Neural population dynamics"
+    ko: "신경 집단 동역학"
+  summary:
+    en: "Reproducing rotational dynamics in neural population activity."
+    ko: "신경 집단 활동의 회전 동역학 재현"
+  keywords: ["jPCA", "fixed-point RNN", "DSA"]
+  project: "neural-population-dynamics"
+
+- title:
+    en: "MEG speech decoding"
+    ko: "MEG 기반 음성 디코딩"
+  summary:
+    en: "PNPL LibriBrain 2026 competition (deep track)."
+    ko: "PNPL LibriBrain 2026 대회 (deep track)"
+  keywords: ["MEG", "speech decoding", "LibriBrain 2026"]
+  project: "meg-speech-decoding"
+
+- title:
+    en: "Epilepsy network modeling"
+    ko: "뇌전증 네트워크 모델링"
+  summary:
+    en: "Seizure onset zone prediction."
+    ko: "발작 시작 영역(SOZ) 예측"
+  keywords: ["DMD", "NNMF", "functional connectivity"]
+  project: "epilepsy-network-modeling"
+
+# [확인] 4th card (4th topic in the CLAUDE.md §5 Research table): add once the
+# level of public detail is confirmed.

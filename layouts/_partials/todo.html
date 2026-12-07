@@ -1,0 +1,11 @@
+{{- /*
+  Development-only placeholder for missing content.
+  Under `hugo server` it renders a yellow "TODO: …" badge; production builds
+  (GitHub Actions) render nothing, so the live site never shows it.
+
+  Usage: {{ partial "todo.html" "what is missing" }}
+         {{< todo "what is missing" >}}   (in Markdown)
+*/ -}}
+{{- if hugo.IsDevelopment -}}
+<span class="todo-badge" title="Placeholder — only visible under hugo server">TODO: {{ . }}</span>
+{{- end -}}

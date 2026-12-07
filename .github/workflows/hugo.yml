@@ -1,0 +1,104 @@
+# Build the site with Hugo and deploy it to GitHub Pages.
+# Based on the official Hugo workflow for GitHub Pages
+# (gohugo.io/host-and-deploy/host-on-github-pages/), trimmed to what this site
+# needs (no Go / Node.js / image cache steps).
+#
+#   push to main        → build + deploy (live right after)
+#   pull request        → build only, as a check — nothing is deployed
+#   daily schedule      → rebuild + deploy, so the Writing section picks up new
+#                         Substack posts (it reads the RSS feed at build time)
+#   Actions → Run workflow (manual)
+#
+# One-time setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
+
+name: Deploy Hugo site to Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 21 * * *" # 06:17 KST every day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer PR build cancels an older one.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Since Hugo v0.170.0 the standard build includes everything the old
+      # "extended" build had (the hugo_extended_* archives are now just aliases),
+      # but LibSass is gone, so the theme's SCSS needs Dart Sass.
+      HUGO_VERSION: 0.171.1
+      DART_SASS_VERSION: 1.108.2
+      TZ: Asia/Seoul
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive # themes/hugo-coder
+          fetch-depth: 0
+
+      - name: Setup Pages
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Install Dart Sass
+        run: |
+          mkdir -p "${HOME}/.local"
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" \
+            | tar -xz -C "${HOME}/.local"
+          echo "${HOME}/.local/dart-sass" >> "${GITHUB_PATH}"
+
+      - name: Install Hugo
+        run: |
+          mkdir -p "${HOME}/.local/hugo"
+          curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" \
+            | tar -xz -C "${HOME}/.local/hugo"
+          echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
+
+      - name: Verify installations
+        run: |
+          echo "Dart Sass: $(sass --version)"
+          echo "Hugo: $(hugo version)"
+
+      - name: Build
+        env:
+          HUGO_ENVIRONMENT: production
+          # Pages URL (empty on pull requests → the baseURL in hugo.toml is used)
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          hugo --gc --minify ${PAGES_BASE_URL:+--baseURL "${PAGES_BASE_URL}/"}
+
+      - name: Upload artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,13 @@
+# News — shown on the home page, newest first (sorted by date automatically).
+# To add one, copy a block below:
+#
+# - date: 2027-03            # YYYY, YYYY-MM or YYYY-MM-DD
+#   en: "English text"       # Markdown allowed, e.g. "Talk at [KIST](https://…)"
+#   ko: "한국어 문구"          # falls back to `en` if missing
+#   link: "https://…"        # optional: makes the whole line a link
+#
+# TODO: replace/extend with real News items from Hyunbin (CLAUDE.md §5).
+
+- date: 2026-12
+  en: "Launched personal website"
+  ko: "개인 웹사이트 오픈"

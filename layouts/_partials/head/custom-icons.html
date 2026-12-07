@@ -1,0 +1,9 @@
+{{- /*
+  Overrides themes/hugo-coder/layouts/_partials/head/custom-icons.html.
+  Links only the icons that exist in static/images/ (the theme also links a
+  16px PNG, a web manifest and a Safari mask icon, which this site doesn't
+  ship — they would be 404s).
+*/ -}}
+<link rel="icon" type="image/svg+xml" href="{{ .Site.Params.faviconSVG | default "/images/favicon.svg" | relURL }}" sizes="any">
+<link rel="icon" type="image/png" href="{{ .Site.Params.favicon_32 | default "/images/favicon-32x32.png" | relURL }}" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ .Site.Params.touchicon | default "/images/apple-touch-icon.png" | relURL }}">

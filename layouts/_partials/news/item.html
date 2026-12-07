@@ -1,0 +1,11 @@
+{{- /* One News row. Context: dict key/label/iso/text/link built in home/news.html. */ -}}
+<li class="news-item">
+  <time{{ with .iso }} datetime="{{ . }}"{{ end }}>{{ .label }}</time>
+  <span class="news-text">
+    {{- if .link -}}
+      <a href="{{ .link }}"{{ if hasPrefix .link "http" }} target="_blank" rel="noopener"{{ end }}>{{ .text | markdownify }}</a>
+    {{- else -}}
+      {{ .text | markdownify }}
+    {{- end -}}
+  </span>
+</li>

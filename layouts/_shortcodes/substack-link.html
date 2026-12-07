@@ -1,0 +1,10 @@
+{{- /*
+  {{< substack-link >}}Substack{{< /substack-link >}}
+  Links the text to params.substack once it is set; plain text until then.
+*/ -}}
+{{- $text := .Inner | default "Substack" | strings.TrimSpace -}}
+{{- with site.Params.substack -}}
+<a href="{{ . }}" target="_blank" rel="noopener">{{ $text }}</a>
+{{- else -}}
+{{ $text }}
+{{- end -}}

@@ -1,0 +1,31 @@
+{{- /*
+  Projects list (content/projects/). Not in the theme — its generic list shows
+  dates, which projects don't have. Cards: title, description, keywords.
+  Order: `weight` in front matter.
+*/ -}}
+{{ define "title" }}
+  {{ .Title }} · {{ .Site.Title }}
+{{ end }}
+{{ define "content" }}
+  <section class="container list projects">
+    <header>
+      <h1 class="title">
+        <a class="title-link" href="{{ .Permalink | safeURL }}">{{ .Title }}</a>
+      </h1>
+    </header>
+    {{ .Content }}
+    <div class="project-list">
+      {{- range .Pages.ByWeight }}
+      <article class="project-card">
+        <h2 class="project-title"><a class="card-link" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ with .Description }}<p class="project-summary">{{ . | markdownify }}</p>{{ end }}
+        {{- with .Keywords }}
+        <ul class="tags">
+          {{- range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        {{- end }}
+      </article>
+      {{- end }}
+    </div>
+  </section>
+{{ end }}

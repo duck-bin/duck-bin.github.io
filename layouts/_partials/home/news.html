@@ -1,0 +1,36 @@
+{{- /*
+  News column. Items come from data/news.yaml:
+    - date: 2026-12          # YYYY, YYYY-MM or YYYY-MM-DD
+      en: "English text"     # Markdown allowed
+      ko: "한국어 문구"        # falls back to `en` if missing
+      link: "https://…"      # optional
+  Newest first; the first params.newsVisible items are shown, the rest fold
+  into "More news".
+*/ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $items := slice -}}
+{{- range hugo.Data.news | default slice -}}
+  {{- $d := partial "news/date.html" .date -}}
+  {{- $text := index . $lang | default .en -}}
+  {{- $items = $items | append (dict "key" $d.key "label" $d.label "iso" $d.iso "text" $text "link" .link) -}}
+{{- end -}}
+{{- $items = sort $items "key" "desc" -}}
+{{- $visible := site.Params.newsVisible | default 5 -}}
+<section class="home-section home-news" id="news">
+  <h2 class="section-title">{{ i18n "news" }}</h2>
+  {{- with $items }}
+  <ul class="news-list">
+    {{- range first $visible . }}{{ partial "news/item.html" . }}{{ end }}
+  </ul>
+  {{- with after $visible . }}
+  <details class="news-more">
+    <summary>{{ i18n "more_news" }}</summary>
+    <ul class="news-list">
+      {{- range . }}{{ partial "news/item.html" . }}{{ end }}
+    </ul>
+  </details>
+  {{- end }}
+  {{- else }}
+  {{ partial "todo.html" "News items → data/news.yaml" }}
+  {{- end }}
+</section>
