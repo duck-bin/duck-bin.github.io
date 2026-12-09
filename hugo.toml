@@ -97,7 +97,7 @@ url = "" # TODO (if any)
 name = "Email"
 icon = "fa-solid fa-envelope"
 weight = 5
-url = "mailto:erickim1771@gmail.com"
+url = "" # hidden for now; to show: "mailto:<address>"
 
 # -----------------------------------------------------------------------------
 # Languages: EN (default, at /) and KR (at /ko/)
