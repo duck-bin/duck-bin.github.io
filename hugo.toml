@@ -73,7 +73,7 @@ touchicon = "/images/apple-touch-icon.png"
 name = "GitHub"
 icon = "fa-brands fa-github"
 weight = 1
-url = "" # [확인] https://github.com/duck-bin — show it? (account will be renamed to hyunbinkim)
+url = "https://github.com/duck-bin" # change to hyunbinkim after the account rename
 
 [[params.social]]
 name = "LinkedIn"
@@ -97,7 +97,7 @@ url = "" # TODO (if any)
 name = "Email"
 icon = "fa-solid fa-envelope"
 weight = 5
-url = "" # TODO e.g. "mailto:name@example.com"
+url = "mailto:erickim1771@gmail.com"
 
 # -----------------------------------------------------------------------------
 # Languages: EN (default, at /) and KR (at /ko/)
