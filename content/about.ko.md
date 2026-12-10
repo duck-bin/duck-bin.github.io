@@ -4,10 +4,17 @@ description: "Hyunbin Kim 소개 — 의대생, 계산신경과학 연구, BCI�
 # 이 페이지와 홈의 '소개' 칸에 함께 표시됩니다.
 affiliations:
   - role: "의대생"
-    org: "단국대학교"
-    note: "3학년 · 휴학 중, 2027년 복학 예정"
-  - role: "연구"
-    org: "KIST(한국과학기술연구원) · 연세대학교 Computational Brain Science Lab"
+    org: "단국대학교 의과대학"
+    note: "2029년 2월 졸업 예정 · 군 복무로 휴학 중, 2027년 복학 예정"
+  - role: "병역"
+    org: "대한민국 육군"
+    note: "영어 통역 · 2025.06 – 2026.12"
+  - role: "연구 인턴"
+    org: "연세대학교 의과대학 핵의학교실 MoNET Lab"
+    note: "2025.01 – 2025.05"
+  - role: "연구 인턴"
+    org: "KIST(한국과학기술연구원) 뇌과학연구소"
+    note: "2023.12 – 2024.01"
 ---
 
 {{< affiliations >}}

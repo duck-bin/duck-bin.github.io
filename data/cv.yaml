@@ -1,0 +1,142 @@
+# CV entries, rendered on the CV page (EN and KR) by {{< cv >}}.
+# Source: Hyunbin_Kim_CV.docx. Contact details (phone, e-mail) are left out
+# on purpose — this repository and the site are public.
+#
+# Each section:   id, title {en, ko}, items
+# Each item (all fields optional except title or text):
+#   title    — Markdown, e.g. "**Dankook University**"
+#   date     — shown on the right, e.g. "Jan – May 2025"
+#   sub      — line under the title (place, lab, PI …)
+#   role     — italic line (role, tools)
+#   page     — a page on this site to link the title to, e.g. /projects/x
+#   bullets  — list of Markdown strings
+#   text     — a single Markdown paragraph (publications)
+#   label    — bold label before text (skills)
+
+sections:
+  - id: education
+    title: { en: "Education", ko: "학력" }
+    items:
+      - title: "**Dankook University**, College of Medicine"
+        date: "Expected Feb 2029"
+        sub: "Cheonan, Republic of Korea"
+        role: "Doctor of Medicine (M.D.)"
+        bullets:
+          - "Leave of absence for mandatory military service; returning in 2027"
+
+  - id: research
+    title: { en: "Research Experience", ko: "연구 경력" }
+    items:
+      - title: "**Research Intern** · Yonsei University College of Medicine"
+        date: "Jan – May 2025"
+        sub: "MoNET Lab, Department of Nuclear Medicine (PI: Professor Hae-Jeong Park)"
+        page: "/projects/epilepsy-network-modeling"
+        bullets:
+          - "Predicted the surgically resected area from scalp EEG with AUC 0.95 (gamma band) and 0.89 (beta band)."
+          - "Built AEC/PLV connectivity networks from 1,642 LCMV-beamformer virtual sensors (Desikan-Killiany atlas)."
+          - "Found network hubs with centrality metrics; separated epileptogenic networks with DMD and NNMF."
+          - "Presented the work as a first-author poster at the 65th Korean Society of Medical and Biological Engineering Spring Conference."
+          - "Conducted a non-invasive epileptogenic zone estimation study for drug-resistant focal epilepsy."
+      - title: "**Undergraduate Intern** · Department of Pathology, Dankook University"
+        date: "Jul – Dec 2024"
+        bullets:
+          - "Labeled and validated gastric and breast cancer pathology slide data."
+      - title: "**Research Intern** · Korea Institute of Science and Technology (KIST)"
+        date: "Dec 2023 – Jan 2024"
+        sub: "Brain Science Institute, Computational Cognitive & Systems Neuroscience Lab (PI: Dr. Jee Hyun Choi)"
+        bullets:
+          - "Performed electrode implantation surgery on mice for EEG recording."
+          - "Conducted EEG measurement and analysis."
+
+  - id: publications
+    title: { en: "Publications and Presentations", ko: "논문 및 발표" }
+    items:
+      - text: '**Hyunbin Kim**, Nohah Oh. "Word Timing, Not MEG: Auditing a Sentence-Level MEG Word Decoder." Submitted to the PNPL Competition 2026, Nov 2026.'
+      - text: '**Hyunbin Kim**, Joonho Lee, Donghwan Lim, WooYong Lee, Sole Yoo, Yelim Lee, Euisun Kim, Jiyoung Park, Hae-Jeong Park. "Non-invasive Epileptogenic Zone Estimation Based on EEG Functional Connectivity." 65th Korean Society of Medical and Biological Engineering Spring Conference, Jeju, May 2025 (Poster).'
+
+  - id: projects
+    title: { en: "Projects", ko: "프로젝트" }
+    items:
+      - title: "**MEG Word Decoding**, PNPL Competition 2026"
+        sub: "Kaggle (Online)"
+        role: "Team Lead, ML Engineer (PyTorch, Kaggle)"
+        page: "/projects/meg-speech-decoding"
+        bullets:
+          - "Placed 9th on the private leaderboard (BAcc@10 0.728) after leading the public leaderboard."
+          - "Tripled the public score from 0.25 to 0.747, mainly via sentence-level context and 18× more training data."
+          - "Audited the decoder and showed that its holdout score came from word timing, not MEG."
+          - "Developed a SentenceConformer decoder classifying 50 words from 306-channel MEG (Deep Track)."
+      - title: "**ATSNet**, Surgical AI"
+        sub: "Independent Project"
+        role: "ML Engineer (PyTorch Lightning, SAM2, LoRA, Hydra, W&B)"
+        bullets:
+          - "Reached 0.703 mIoU on 6-class anatomy segmentation (SAM2 + LoRA with ConvGRU fusion)."
+          - "Diagnosed the rare-class (cystic duct) failure as mIoU-based model selection plus a topology-blind loss."
+          - "Fine-tuned SAM2 with LoRA (~5.1M trainable params) after U-Net and zero-shot SAM2 baselines."
+          - "Developing automated Critical View of Safety assessment for laparoscopic cholecystectomy."
+      - title: "**Neural Population Dynamics**"
+        sub: "Independent Project"
+        role: "Researcher (Python, PyTorch)"
+        page: "/projects/neural-population-dynamics"
+        bullets:
+          - "Reproducing rotational M1 dynamics (Churchland et al., 2012) with a custom jPCA on MC_Maze."
+          - "Training a tanh RNN on a reaching task and classifying its fixed/slow points via Jacobian linearization."
+          - "Building an interactive 3D viewer for neural trajectories, jPCA planes and RNN flow fields."
+      - title: "**iBCI Decoder Stability Review**"
+        sub: "Independent Research"
+        role: "Researcher (Literature Review)"
+        bullets:
+          - "Built a taxonomy of drift-correction methods: manifold, distribution, dynamics-aware and multi-session."
+          - "Mapped public benchmarks and datasets for evaluation (FALCON, NoMAD, DANDI, Willett et al.)."
+          - "Exploring Dynamical Similarity Analysis (DSA) as a drift metric for decoder recalibration."
+      - title: "**Team Ten Nine**, JUMP AI 2024"
+        date: "Jul – Oct 2024"
+        sub: "Seoul, Republic of Korea"
+        role: "Team Leader, AI Developer (Python, PyTorch)"
+        bullets:
+          - "Developed an IC50 activity prediction model based on a pre-trained model."
+          - "Competed in the 2nd AI Drug Discovery Competition (JUMP AI 2024)."
+      - title: "**Geneghiskhan**, TEU MED 4th"
+        date: "Apr – Jul 2024"
+        sub: "Seoul, Republic of Korea"
+        role: "Product Manager, Designer"
+        bullets:
+          - "Designed an AI solution predicting lumbar disc herniation from genomic and motion-video data."
+
+  - id: activities
+    title: { en: "Extra-curricular Activities", ko: "대외 활동" }
+    items:
+      - title: "**Army Startup Competition**"
+        date: "2026"
+        sub: "Republic of Korea Army"
+        bullets:
+          - "Proposed ARMIS (armory anomaly detection) and MediTag (NFC battlefield triage tag)."
+      - title: "**DHP Digital Healthcare Academy**"
+        date: "Jul – Oct 2024"
+        sub: "Seoul, Republic of Korea"
+        bullets:
+          - "Studied the digital healthcare industry."
+      - title: "**Not-My-Data**, HIRA Health Care Start-Up Contest"
+        date: "May 2024"
+        sub: "Republic of Korea"
+        role: "Team Leader, Project Manager"
+        bullets:
+          - "Interviewed experts in synthetic data to assess its real-world applications."
+          - "Conceptualized and planned an AI-based synthetic medical data project."
+
+  - id: military
+    title: { en: "Military Service", ko: "병역" }
+    items:
+      - title: "**Republic of Korea Army**"
+        date: "Jun 2025 – Dec 2026"
+        role: "English Interpreter"
+
+  - id: skills
+    title: { en: "Technical Skills", ko: "기술" }
+    items:
+      - label: "Programming"
+        text: "Python, PyTorch, PyTorch Lightning, Hugging Face, MNE-Python, Git"
+      - label: "Methods"
+        text: "EEG/MEG analysis, source imaging, functional connectivity, DMD/NNMF, jPCA, LoRA"
+      - label: "Languages"
+        text: "English (TOEIC 925; Army English Interpreter), Korean (Native)"

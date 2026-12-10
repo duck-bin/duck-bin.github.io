@@ -584,8 +584,98 @@ body.colorscheme-dark .content .button:focus-visible {
   margin: 0.4rem 0;
 }
 
-.research-list li {
-  margin: 0.6rem 0;
+/* CV page (data/cv.yaml) */
+.cv-section {
+  margin: 0 0 4rem;
+}
+
+.content .cv-section h2 {
+  margin: 0 0 1.6rem;
+  padding-bottom: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+}
+
+.cv-item {
+  margin: 0 0 2.2rem;
+}
+
+.cv-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+}
+
+.content .cv-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.cv-date {
+  flex: none;
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.content .cv-sub,
+.content .cv-role {
+  margin: 0.1rem 0 0;
+  font-size: 1.5rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.content .cv-role {
+  font-style: italic;
+}
+
+.content .cv-item ul {
+  margin: 0.6rem 0 0;
+  padding-left: 2rem;
+}
+
+.content .cv-item li,
+.content .cv-pubs li {
+  margin: 0.3rem 0;
+  font-size: 1.55rem;
+  line-height: 1.6;
+}
+
+.content .cv-pubs {
+  margin: 0;
+  padding-left: 2.2rem;
+}
+
+.content .cv-pubs li {
+  margin-bottom: 1rem;
+}
+
+.cv-skills {
+  margin: 0;
+}
+
+.cv-skills div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1.6rem;
+  padding: 0.4rem 0;
+  font-size: 1.55rem;
+}
+
+.cv-skills dt {
+  font-weight: 600;
+}
+
+.cv-skills dd {
+  margin: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -686,6 +776,15 @@ body.colorscheme-dark .todo-badge {
 
   .navigation .navigation-list .lang-switch {
     margin-left: 0;
+  }
+
+  .cv-head {
+    flex-direction: column;
+  }
+
+  .cv-skills div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 }
 
