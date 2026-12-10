@@ -233,6 +233,8 @@ body.colorscheme-auto .float-container a:focus {
   height: 16rem;
   object-fit: cover;
   border-radius: 50%;
+  /* hairline ring: the photo's white background would otherwise blend into the page */
+  box-shadow: 0 0 0 1px var(--border);
 }
 
 .content .hero-name {
