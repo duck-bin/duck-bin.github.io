@@ -1,0 +1,43 @@
+{{- /*
+  {{< cv >}} — renders data/cv.yaml (all sections, in file order).
+  Section titles follow the page language; entries are written once, in English.
+*/ -}}
+{{- $lang := site.Language.Lang -}}
+{{- range hugo.Data.cv.sections }}
+<section class="cv-section" id="{{ .id }}">
+  <h2>{{ index .title $lang | default .title.en }}</h2>
+  {{- if eq .id "skills" }}
+  <dl class="cv-skills">
+    {{- range .items }}
+    <div><dt>{{ .label }}</dt><dd>{{ .text | markdownify }}</dd></div>
+    {{- end }}
+  </dl>
+  {{- else if eq .id "publications" }}
+  <ol class="cv-pubs">
+    {{- range .items }}
+    <li>{{ .text | markdownify }}</li>
+    {{- end }}
+  </ol>
+  {{- else }}
+  {{- range .items }}
+  {{- $href := "" }}
+  {{- with .page }}{{ with site.GetPage . }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+  <div class="cv-item">
+    <div class="cv-head">
+      <h3 class="cv-title">
+        {{- if $href }}<a href="{{ $href }}">{{ .title | markdownify }}</a>{{ else }}{{ .title | markdownify }}{{ end -}}
+      </h3>
+      {{- with .date }}<span class="cv-date">{{ . }}</span>{{ end }}
+    </div>
+    {{- with .sub }}<p class="cv-sub">{{ . | markdownify }}</p>{{ end }}
+    {{- with .role }}<p class="cv-role">{{ . | markdownify }}</p>{{ end }}
+    {{- with .bullets }}
+    <ul>
+      {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
+    </ul>
+    {{- end }}
+  </div>
+  {{- end }}
+  {{- end }}
+</section>
+{{- end }}

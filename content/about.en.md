@@ -4,10 +4,17 @@ description: "About Hyunbin Kim — medical student, computational neuroscience 
 # Shown here and in the About column on the home page.
 affiliations:
   - role: "Medical Student"
-    org: "Dankook University"
-    note: "3rd year · on leave, returning in 2027"
-  - role: "Research"
-    org: "KIST · Yonsei University Computational Brain Science Lab"
+    org: "Dankook University College of Medicine"
+    note: "M.D. expected Feb 2029 · on leave for military service, returning in 2027"
+  - role: "Military Service"
+    org: "Republic of Korea Army"
+    note: "English Interpreter · Jun 2025 – Dec 2026"
+  - role: "Research Intern"
+    org: "Yonsei University College of Medicine, MoNET Lab"
+    note: "Jan – May 2025"
+  - role: "Research Intern"
+    org: "KIST Brain Science Institute"
+    note: "Dec 2023 – Jan 2024"
 ---
 
 {{< affiliations >}}
